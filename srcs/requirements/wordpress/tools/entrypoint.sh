@@ -2,7 +2,8 @@
 set -e
 
 DB_PASSWORD=$(cat /run/secrets/db_password)
-. /run/secrets/credentials    # sets WP_ADMIN_PASSWORD and WP_USER_PASSWORD
+WP_ADMIN_PASSWORD=$(cat /run/secrets/wp_admin_password)
+WP_USER_PASSWORD=$(cat /run/secrets/wp_user_password)
 
 # First start only: the volume has no wp-config.php yet.
 if [ ! -f wp-config.php ]; then
